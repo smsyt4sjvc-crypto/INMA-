@@ -66,6 +66,11 @@ h2{font:700 clamp(22px,6vw,30px)/1.18 Inter,sans-serif;letter-spacing:-.02em;col
 .cta a.w{background:#fff;color:#000}
 .cta a.o{color:#fff;border:1px solid #8E9199}
 .cta a.px{font:400 14px/1 Silkscreen,sans-serif;letter-spacing:.04em;border:1px solid #8E9199;background:linear-gradient(90deg,#FF2D2D 0%,#FF7A1A 16%,#FFC21A 32%,#7BD93A 48%,#18C9B5 62%,#2E8BFF 76%,#7A4DFF 88%,#D63BD8 100%);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent}
+textarea{width:100%;margin-top:22px;font:16px/1.5 Inter,system-ui,sans-serif;color:#fff;background:rgba(255,255,255,.06);border:1px solid #8E9199;border-radius:4px;padding:12px 14px;resize:vertical;min-height:140px}
+textarea:focus{outline:2px solid #fff;outline-offset:1px;border-color:#fff}
+.ans button.pri{background:#fff;color:#000;border-color:#fff;text-align:center}
+#skipBtn{text-align:center}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 .status{margin-top:14px;font-size:13px;color:rgba(243,243,244,.6);min-height:1.4em}
 </style>
 </head>
@@ -73,7 +78,7 @@ h2{font:700 clamp(22px,6vw,30px)/1.18 Inter,sans-serif;letter-spacing:-.02em;col
 <div class="wf" aria-hidden="true"></div>
 <main class="wrap">
   <div class="top"><img src="/bear-logo.jpg" alt="INMA"><div><b>INMA</b><span>Homeowner survey</span></div></div>
-  <div class="prog" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+  <div class="prog" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
 
   <!-- 0: gate -->
   <section class="step on" data-step="0">
@@ -124,8 +129,22 @@ h2{font:700 clamp(22px,6vw,30px)/1.18 Inter,sans-serif;letter-spacing:-.02em;col
     <button type="button" class="back">&larr; Back</button>
   </section>
 
-  <!-- done -->
+  <!-- 4: comments -->
   <section class="step" data-step="4">
+    <p class="eb">Optional</p>
+    <h2>Tell us more</h2>
+    <p class="sub">What happened, what you wish you'd known, or what went right. No names needed.</p>
+    <label for="cmt" class="sr">Your comments</label>
+    <textarea id="cmt" maxlength="1500" rows="6" placeholder="Type here, or skip"></textarea>
+    <div class="ans">
+      <button type="button" id="sendBtn" class="pri">Send</button>
+      <button type="button" id="skipBtn">Skip</button>
+    </div>
+    <button type="button" class="back">&larr; Back</button>
+  </section>
+
+  <!-- done -->
+  <section class="step" data-step="5">
     <p class="eb">Thank you</p>
     <h1 id="doneH">Thanks. That helps.</h1>
     <p class="sub" id="doneP">Most homeowners re-side or replace windows once or twice. The contractor does it every day. I put the scope, the price and the payment terms in writing before anyone signs, so surprises get caught up front.</p>
@@ -144,27 +163,30 @@ h2{font:700 clamp(22px,6vw,30px)/1.18 Inter,sans-serif;letter-spacing:-.02em;col
   var steps=[].slice.call(document.querySelectorAll('.step')), bars=[].slice.call(document.querySelectorAll('.prog i'));
   var answers={}, cur=0;
   function track(name,params){ try{ gtag('event',name,params||{}); }catch(e){} }
-  function show(i){ cur=i; steps.forEach(function(s){ s.classList.toggle('on',+s.dataset.step===i); }); bars.forEach(function(b,j){ b.classList.toggle('on',j<i||i===4); }); window.scrollTo(0,0); var h=steps[i].querySelector('h1,h2'); if(h){ h.setAttribute('tabindex','-1'); h.focus({preventScroll:true}); } }
+  function show(i){ cur=i; steps.forEach(function(s){ s.classList.toggle('on',+s.dataset.step===i); }); bars.forEach(function(b,j){ b.classList.toggle('on',j<i||i===5); }); window.scrollTo(0,0); var h=steps[i].querySelector('h1,h2'); if(h){ h.setAttribute('tabindex','-1'); h.focus({preventScroll:true}); } }
   function send(){
     var st=document.getElementById('status');
     var already=false; try{ already=!!localStorage.getItem(DONE_KEY); }catch(e){}
     if(already){ st.textContent='Your answers were already counted. Thanks again.'; return; }
-    var body={_subject:'INMA survey response', survey:'homeowner-contracts-v1', worked_last_5_years:'Yes', q1_understood_scope:answers.q1_understood_scope, q2_avoidable_change_orders:answers.q2_avoidable_change_orders, q3_conflict:answers.q3_conflict, page:location.pathname+location.search};
+    var body={_subject:'INMA survey response', survey:'homeowner-contracts-v1', worked_last_5_years:'Yes', q1_understood_scope:answers.q1_understood_scope, q2_avoidable_change_orders:answers.q2_avoidable_change_orders, q3_conflict:answers.q3_conflict, comments:(document.getElementById('cmt').value||'').trim().slice(0,1500), page:location.pathname+location.search};
     fetch(ENDPOINT,{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(body)})
       .then(function(r){ if(!r.ok) throw 0; try{ localStorage.setItem(DONE_KEY,'1'); }catch(e){} st.textContent='Saved.'; })
       .catch(function(){ st.textContent='Could not save just now. Check your connection and reload to try again.'; });
   }
-  document.querySelectorAll('.ans button').forEach(function(btn){
+  document.querySelectorAll('.ans button[data-a]').forEach(function(btn){
     btn.addEventListener('click',function(){
       var sec=btn.closest('.step'), i=+sec.dataset.step, a=btn.dataset.a;
       if(i===0){
-        if(a==='no'){ track('survey_not_eligible'); document.getElementById('doneH').textContent='Thanks for stopping by.'; document.getElementById('doneP').textContent='This one is for people who had work done in the last 5 years. Planning a project? I put the scope, the price and the payment terms in writing before anyone signs.'; show(4); return; }
+        if(a==='no'){ track('survey_not_eligible'); document.getElementById('doneH').textContent='Thanks for stopping by.'; document.getElementById('doneP').textContent='This one is for people who had work done in the last 5 years. Planning a project? I put the scope, the price and the payment terms in writing before anyone signs.'; show(5); return; }
         track('survey_start'); show(1); return;
       }
       answers[sec.dataset.q]=a; track('survey_answer',{question:sec.dataset.q,answer:a});
-      if(i<3){ show(i+1); } else { track('survey_complete'); show(4); send(); }
+      if(i<3){ show(i+1); } else { show(4); }
     });
   });
+  function finish(withComment){ track('survey_complete',{comment:withComment?'yes':'no'}); show(5); send(); }
+  document.getElementById('sendBtn').addEventListener('click',function(){ finish(!!document.getElementById('cmt').value.trim()); });
+  document.getElementById('skipBtn').addEventListener('click',function(){ document.getElementById('cmt').value=''; finish(false); });
   document.querySelectorAll('.back').forEach(function(b){ b.addEventListener('click',function(){ show(Math.max(0,cur-1)); }); });
 })();
 </script>
