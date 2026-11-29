@@ -1522,16 +1522,14 @@ function submitViaText() {
 </script>
 
 <script>
-/* Hero survey: same questions and Formspree form as /survey.html; one response per phone across both */
+/* Hero survey: same questions and Formspree form as /survey.html */
 (function(){
   var box=document.getElementById('heroSurvey'); if(!box) return;
-  var ENDPOINT='https://formspree.io/f/xgollken', DONE_KEY='inma_survey_done_v1';
+  var ENDPOINT='https://formspree.io/f/xgollken';
   var steps=[].slice.call(box.querySelectorAll('.hsv__step')), n=document.getElementById('hsvN'), msg=document.getElementById('hsvMsg');
   var answers={}, cur=0;
   function track(e,p){ try{ gtag('event',e,p||{}); }catch(x){} }
-  function done(){ try{ return !!localStorage.getItem(DONE_KEY); }catch(x){ return false; } }
   function show(i){ cur=i; steps.forEach(function(s,k){ s.classList.toggle('on',k===i); }); n.textContent=i<4?(i+1)+' / 4':''; }
-  if(done()){ show(5); msg.innerHTML='Your answers are already in. Thanks. <a href="/sample">See a sample Offer Sheet</a>.'; return; }
   box.querySelectorAll('.hsv__a button[data-a]').forEach(function(b){
     b.addEventListener('click',function(){
       var st=b.closest('.hsv__step'), i=steps.indexOf(st);
@@ -1543,10 +1541,9 @@ function submitViaText() {
   function finish(){
     show(5); var c=(document.getElementById('hsvCmt').value||'').trim().slice(0,1500);
     track('survey_complete',{comment:c?'yes':'no',source:'home'});
-    if(done()){ msg.textContent='Your answers were already counted. Thanks.'; return; }
     var body={_subject:'INMA survey response', survey:'homeowner-contracts-v2', worked_last_5_years:'Yes (home page)', q1_understood_scope:answers.q1_understood_scope, q2_avoidable_change_orders:answers.q2_avoidable_change_orders, q3_verbal_promises_not_kept:answers.q_verbal_promises, q4_conflict:answers.q3_conflict, comments:c, page:'/ (home page hero)'};
     fetch(ENDPOINT,{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(body)})
-      .then(function(r){ if(!r.ok) throw 0; try{ localStorage.setItem(DONE_KEY,'1'); }catch(x){} msg.innerHTML='Saved. If that sounded familiar, <a href="/sample">see how an Offer Sheet prevents it</a>.'; })
+      .then(function(r){ if(!r.ok) throw 0; msg.innerHTML='Saved. If that sounded familiar, <a href="/sample">see how an Offer Sheet prevents it</a>.'; })
       .catch(function(){ msg.textContent='Could not save just now. Check your connection and try again later.'; });
   }
   document.getElementById('hsvSend').addEventListener('click',finish);

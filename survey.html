@@ -183,18 +183,16 @@ textarea:focus{outline:2px solid #fff;outline-offset:1px;border-color:#fff}
 </main>
 <script>
 (function(){
-  var ENDPOINT='https://formspree.io/f/xgollken', DONE_KEY='inma_survey_done_v1';
+  var ENDPOINT='https://formspree.io/f/xgollken';
   var steps=[].slice.call(document.querySelectorAll('.step')), bars=[].slice.call(document.querySelectorAll('.prog i'));
   var answers={}, cur=0;
   function track(name,params){ try{ gtag('event',name,params||{}); }catch(e){} }
   function show(i){ cur=i; steps.forEach(function(s){ s.classList.toggle('on',+s.dataset.step===i); }); bars.forEach(function(b,j){ b.classList.toggle('on',j<i||i===6); }); window.scrollTo(0,0); var h=steps[i].querySelector('h1,h2'); if(h){ h.setAttribute('tabindex','-1'); h.focus({preventScroll:true}); } }
   function send(){
     var st=document.getElementById('status');
-    var already=false; try{ already=!!localStorage.getItem(DONE_KEY); }catch(e){}
-    if(already){ st.textContent='Your answers were already counted. Thanks again.'; return; }
     var body={_subject:'INMA survey response', survey:'homeowner-contracts-v2', worked_last_5_years:'Yes', q1_understood_scope:answers.q1_understood_scope, q2_avoidable_change_orders:answers.q2_avoidable_change_orders, q3_verbal_promises_not_kept:answers.q_verbal_promises, q4_conflict:answers.q3_conflict, comments:(document.getElementById('cmt').value||'').trim().slice(0,1500), page:location.pathname+location.search};
     fetch(ENDPOINT,{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(body)})
-      .then(function(r){ if(!r.ok) throw 0; try{ localStorage.setItem(DONE_KEY,'1'); }catch(e){} st.textContent='Saved.'; })
+      .then(function(r){ if(!r.ok) throw 0; st.textContent='Saved.'; })
       .catch(function(){ st.textContent='Could not save just now. Check your connection and reload to try again.'; });
   }
   document.querySelectorAll('.ans button[data-a]').forEach(function(btn){
