@@ -446,6 +446,25 @@ button{font:inherit; color:inherit}
 .hero__title em{display:block; margin-top:.1em; background:var(--grad-chrome); -webkit-background-clip:text; background-clip:text; color:transparent; font-weight:500}
 .hero__lede{margin-top:var(--s-6); font-size:var(--fs-md); color:var(--cream-a70); max-width:50ch; font-weight:400}
 .hero__lede strong{color:#fff; font-weight:600}
+.hero__lede--2{margin-top:var(--s-4)}
+.hsv{margin-top:var(--s-6);max-width:560px;border:1px solid rgba(255,255,255,.22);border-radius:6px;padding:16px 16px 14px;background:rgba(9,9,10,.55);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.hsv__head{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+.hsv__eb{font:600 11px/1.3 var(--font-label);letter-spacing:.16em;text-transform:uppercase;color:var(--chrome)}
+.hsv__n{font:600 11px/1 var(--font-label);letter-spacing:.14em;color:var(--chrome-2);white-space:nowrap}
+.hsv__step{display:none;margin-top:12px}.hsv__step.on{display:block}
+.hsv__q{color:#fff;font-weight:600;font-size:var(--fs-base);line-height:1.4}
+.hsv__q span{color:var(--cream-a55);font-weight:400}
+.hsv__a{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}
+.hsv__a--4{grid-template-columns:repeat(2,1fr)}
+.hsv__a button{font:600 12px/1.2 var(--font-label);letter-spacing:.12em;text-transform:uppercase;color:#fff;background:transparent;border:1px solid #8E9199;border-radius:3px;min-height:44px;padding:8px 10px;cursor:pointer}
+.hsv__a button:active{background:#fff;color:#000;border-color:#fff}
+@media (hover:hover){.hsv__a button:hover{background:#fff;color:#000;border-color:#fff}}
+.hsv__a .hsv__send{background:#fff;color:#000;border-color:#fff}
+.hsv textarea{width:100%;margin-top:10px;font:15px/1.45 var(--font-sans);color:#fff;background:rgba(255,255,255,.06);border:1px solid #8E9199;border-radius:3px;padding:10px 12px;resize:vertical}
+.hsv textarea:focus{outline:2px solid #fff;outline-offset:1px}
+.hsv__msg{margin-top:6px;font-size:var(--fs-sm);color:var(--cream-a70)}
+.hsv__msg a{color:#fff}
+
 .hero__cta{display:flex; flex-wrap:wrap; gap:var(--s-3); margin-top:var(--s-8)}
 .hero__micro{margin-top:var(--s-5); font-size:var(--fs-sm); color:var(--cream-a55); max-width:60ch}
 .hero__micro strong{color:var(--cream); font-weight:500}
@@ -762,7 +781,8 @@ body{background:transparent}
     <div class="hero__copy">
       <p class="hero__pill reveal"><span class="dot" aria-hidden="true"></span>Spokane, WA &middot; Homeowner advocate &middot; Not a contractor</p>
       <h1 id="hero-title" class="hero__title reveal" style="--i:1">I'm not a contractor. <em>I'm your personal homeowner advocate.</em></h1>
-      <p class="hero__lede reveal" style="--i:2">Think buyer's agent, but for your siding, windows and paint. I scope the job line by line, price it to fair market you can check yourself, and hand you an Offer Sheet <strong>you own</strong>. Take it anywhere. I work for you, not the crew.</p>
+      <p class="hero__lede reveal" style="--i:2">You've probably heard about it, maybe even lived it. Conflicts with contractors. Promises not kept. Crews gone MIA after you've paid them. Work that doesn't line up with what you thought you were paying for.</p>
+      <p class="hero__lede hero__lede--2 reveal" style="--i:2">Enter the buyer's agent, but for your siding, windows, doors and paint. I scope your home one wall at a time, price it to fair market you can check yourself, and hand you an Offer Sheet <strong>you own</strong>. Take it anywhere. I work for you, not the crew.</p>
       <div class="hero__cta reveal" style="--i:3">
         <a class="btn btn--primary btn--lg" href="sms:5092517792?body=Hi%20Jake%2C%20I%27d%20like%20to%20talk%20about%20my%20project."><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>Text Jake</a>
         <a class="btn btn--secondary btn--lg" href="tel:5092517792"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.37 1.9.72 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.35 1.85.59 2.81.72A2 2 0 0 1 22 16.92z"/></svg>Call (509) 251-7792</a>
@@ -771,6 +791,15 @@ body{background:transparent}
       <div class="hero__links links-row reveal" style="--i:4">
         <a class="btn--ghost" href="#from-the-hip">Prefer a form? Start a free assessment <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
         <a class="btn--ghost" href="https://www.google.com/search?q=INMA+Reviews&amp;si=AL3DRZEsmMGCryMMFSHJ3StBhOdZ2-6yYkXd_doETEE1OR-qOTeg_tbyVtPTNaHDbU2ptTU77lNcRH-7RwZm1CUocwn7AuV9PuoDBBr26-qW0F5Yu_88tQMD44PZy72FXRMmjoSn8qKB" target="_blank" rel="noopener">5-star on Google <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><path d="M15 3h6v6M10 14L21 3"/></svg><span class="visually-hidden">(opens in new tab)</span></a>
+      </div>
+      <div class="hsv" id="heroSurvey" aria-labelledby="hsvTitle">
+        <div class="hsv__head"><p class="hsv__eb" id="hsvTitle">Had work done in the last 5 years? 4 taps. Anonymous.</p><span class="hsv__n" id="hsvN">1 / 4</span></div>
+        <div class="hsv__step on" data-q="q1_understood_scope"><p class="hsv__q">Before work began, did you fully understand the scope of work in your contract?</p><div class="hsv__a"><button type="button" data-a="Yes">Yes</button><button type="button" data-a="No">No</button><button type="button" data-a="Unsure">Unsure</button></div></div>
+        <div class="hsv__step" data-q="q2_avoidable_change_orders"><p class="hsv__q">Did you get change orders the contractor should have caught before you signed?</p><div class="hsv__a"><button type="button" data-a="Yes">Yes</button><button type="button" data-a="No">No</button><button type="button" data-a="Unsure">Unsure</button></div></div>
+        <div class="hsv__step" data-q="q_verbal_promises"><p class="hsv__q">Were promises made to you verbally that later weren't kept because they were "not in the contract"?</p><div class="hsv__a"><button type="button" data-a="Yes">Yes</button><button type="button" data-a="No">No</button><button type="button" data-a="Unsure">Unsure</button></div></div>
+        <div class="hsv__step" data-q="q3_conflict"><p class="hsv__q">Did the job end in a conflict, a negotiated discount, or a court filing?</p><div class="hsv__a hsv__a--4"><button type="button" data-a="No">No</button><button type="button" data-a="Conflict or negotiated discount">Conflict or discount</button><button type="button" data-a="Court filing">Court</button><button type="button" data-a="Unsure">Unsure</button></div></div>
+        <div class="hsv__step" data-q="comments"><p class="hsv__q">Tell us more? <span>Optional.</span></p><label class="visually-hidden" for="hsvCmt">Your comments</label><textarea id="hsvCmt" maxlength="1500" rows="3" placeholder="What happened, or what you wish you'd known"></textarea><div class="hsv__a"><button type="button" class="hsv__send" id="hsvSend">Send</button><button type="button" id="hsvSkip">Skip</button></div></div>
+        <div class="hsv__step" data-q="done"><p class="hsv__q">Thanks. That helps.</p><p class="hsv__msg" id="hsvMsg">Saving...</p></div>
       </div>
     </div>
     <div class="hero__media">
@@ -1492,5 +1521,37 @@ function submitViaText() {
 }
 </script>
 
+<script>
+/* Hero survey: same questions and Formspree form as /survey.html; one response per phone across both */
+(function(){
+  var box=document.getElementById('heroSurvey'); if(!box) return;
+  var ENDPOINT='https://formspree.io/f/xgollken', DONE_KEY='inma_survey_done_v1';
+  var steps=[].slice.call(box.querySelectorAll('.hsv__step')), n=document.getElementById('hsvN'), msg=document.getElementById('hsvMsg');
+  var answers={}, cur=0;
+  function track(e,p){ try{ gtag('event',e,p||{}); }catch(x){} }
+  function done(){ try{ return !!localStorage.getItem(DONE_KEY); }catch(x){ return false; } }
+  function show(i){ cur=i; steps.forEach(function(s,k){ s.classList.toggle('on',k===i); }); n.textContent=i<4?(i+1)+' / 4':''; }
+  if(done()){ show(5); msg.innerHTML='Your answers are already in. Thanks. <a href="/sample">See a sample Offer Sheet</a>.'; return; }
+  box.querySelectorAll('.hsv__a button[data-a]').forEach(function(b){
+    b.addEventListener('click',function(){
+      var st=b.closest('.hsv__step'), i=steps.indexOf(st);
+      if(i===0) track('survey_start',{source:'home'});
+      answers[st.dataset.q]=b.dataset.a; track('survey_answer',{question:st.dataset.q,answer:b.dataset.a,source:'home'});
+      show(i+1);
+    });
+  });
+  function finish(){
+    show(5); var c=(document.getElementById('hsvCmt').value||'').trim().slice(0,1500);
+    track('survey_complete',{comment:c?'yes':'no',source:'home'});
+    if(done()){ msg.textContent='Your answers were already counted. Thanks.'; return; }
+    var body={_subject:'INMA survey response', survey:'homeowner-contracts-v2', worked_last_5_years:'Yes (home page)', q1_understood_scope:answers.q1_understood_scope, q2_avoidable_change_orders:answers.q2_avoidable_change_orders, q3_verbal_promises_not_kept:answers.q_verbal_promises, q4_conflict:answers.q3_conflict, comments:c, page:'/ (home page hero)'};
+    fetch(ENDPOINT,{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(body)})
+      .then(function(r){ if(!r.ok) throw 0; try{ localStorage.setItem(DONE_KEY,'1'); }catch(x){} msg.innerHTML='Saved. If that sounded familiar, <a href="/sample">see how an Offer Sheet prevents it</a>.'; })
+      .catch(function(){ msg.textContent='Could not save just now. Check your connection and try again later.'; });
+  }
+  document.getElementById('hsvSend').addEventListener('click',finish);
+  document.getElementById('hsvSkip').addEventListener('click',function(){ document.getElementById('hsvCmt').value=''; finish(); });
+})();
+</script>
 </body>
 </html>
