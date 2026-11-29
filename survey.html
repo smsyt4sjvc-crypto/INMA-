@@ -20,11 +20,11 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <link rel="canonical" href="https://inmagent.com/survey.html">
-<title>3-Question Homeowner Survey · INMA</title>
-<meta name="description" content="Had exterior or remodeling work done in the last 5 years? Three taps. Anonymous. Help Spokane homeowners see how contracts really go.">
+<title>4-Question Homeowner Survey · INMA</title>
+<meta name="description" content="Had exterior or remodeling work done in the last 5 years? Four taps. Anonymous. Help Spokane homeowners see how contracts really go.">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Had work done in the last 5 years? 3 quick questions.">
-<meta property="og:description" content="Three taps. Anonymous. Help Spokane homeowners see how contracts really go.">
+<meta property="og:title" content="Had work done in the last 5 years? 4 quick questions.">
+<meta property="og:description" content="Four taps. Anonymous. Help Spokane homeowners see how contracts really go.">
 <meta property="og:url" content="https://inmagent.com/survey.html">
 <meta property="og:image" content="https://inmagent.com/social/survey/INMA-survey-fb.png">
 <meta property="og:image:width" content="1200">
@@ -78,13 +78,13 @@ textarea:focus{outline:2px solid #fff;outline-offset:1px;border-color:#fff}
 <div class="wf" aria-hidden="true"></div>
 <main class="wrap">
   <div class="top"><img src="/bear-logo.jpg" alt="INMA"><div><b>INMA</b><span>Homeowner survey</span></div></div>
-  <div class="prog" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+  <div class="prog" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
 
   <!-- 0: gate -->
   <section class="step on" data-step="0">
-    <p class="eb">3 questions · anonymous</p>
+    <p class="eb">4 questions · anonymous</p>
     <h1>Had exterior or remodeling work done in the last 5 years?</h1>
-    <p class="sub">Three taps. No name, no email. Your answers help Spokane homeowners see how contracts really go.</p>
+    <p class="sub">Four taps. No name, no email. Your answers help Spokane homeowners see how contracts really go.</p>
     <div class="ans">
       <button type="button" data-a="yes">Yes, let's go</button>
       <button type="button" data-a="no">No</button>
@@ -94,7 +94,7 @@ textarea:focus{outline:2px solid #fff;outline-offset:1px;border-color:#fff}
 
   <!-- 1 -->
   <section class="step" data-step="1" data-q="q1_understood_scope">
-    <p class="eb">Question 1 of 3</p>
+    <p class="eb">Question 1 of 4</p>
     <h2>Before work began, did you fully understand the scope of work in your contract?</h2>
     <div class="ans">
       <button type="button" data-a="Yes">Yes</button>
@@ -106,7 +106,7 @@ textarea:focus{outline:2px solid #fff;outline-offset:1px;border-color:#fff}
 
   <!-- 2 -->
   <section class="step" data-step="2" data-q="q2_avoidable_change_orders">
-    <p class="eb">Question 2 of 3</p>
+    <p class="eb">Question 2 of 4</p>
     <h2>Did you get change orders the contractor should have caught before you signed?</h2>
     <div class="ans">
       <button type="button" data-a="Yes">Yes</button>
@@ -117,8 +117,20 @@ textarea:focus{outline:2px solid #fff;outline-offset:1px;border-color:#fff}
   </section>
 
   <!-- 3 -->
-  <section class="step" data-step="3" data-q="q3_conflict">
-    <p class="eb">Question 3 of 3</p>
+  <section class="step" data-step="3" data-q="q_verbal_promises">
+    <p class="eb">Question 3 of 4</p>
+    <h2>Were promises made to you verbally that later weren't kept because they were "not in the contract"?</h2>
+    <div class="ans">
+      <button type="button" data-a="Yes">Yes</button>
+      <button type="button" data-a="No">No</button>
+      <button type="button" data-a="Unsure">Unsure</button>
+    </div>
+    <button type="button" class="back">&larr; Back</button>
+  </section>
+
+  <!-- 4 -->
+  <section class="step" data-step="4" data-q="q3_conflict">
+    <p class="eb">Question 4 of 4</p>
     <h2>Did the job end in a conflict, a negotiated discount, or a court filing?</h2>
     <div class="ans">
       <button type="button" data-a="No">No</button>
@@ -129,8 +141,8 @@ textarea:focus{outline:2px solid #fff;outline-offset:1px;border-color:#fff}
     <button type="button" class="back">&larr; Back</button>
   </section>
 
-  <!-- 4: comments -->
-  <section class="step" data-step="4">
+  <!-- 5: comments -->
+  <section class="step" data-step="5">
     <p class="eb">Optional</p>
     <h2>Tell us more</h2>
     <p class="sub">What happened, what you wish you'd known, or what went right. No names needed.</p>
@@ -144,7 +156,7 @@ textarea:focus{outline:2px solid #fff;outline-offset:1px;border-color:#fff}
   </section>
 
   <!-- done -->
-  <section class="step" data-step="5">
+  <section class="step" data-step="6">
     <p class="eb">Thank you</p>
     <h1 id="doneH">Thanks. That helps.</h1>
     <p class="sub" id="doneP">Most homeowners re-side or replace windows once or twice. The contractor does it every day. I put the scope, the price and the payment terms in writing before anyone signs, so surprises get caught up front.</p>
@@ -163,12 +175,12 @@ textarea:focus{outline:2px solid #fff;outline-offset:1px;border-color:#fff}
   var steps=[].slice.call(document.querySelectorAll('.step')), bars=[].slice.call(document.querySelectorAll('.prog i'));
   var answers={}, cur=0;
   function track(name,params){ try{ gtag('event',name,params||{}); }catch(e){} }
-  function show(i){ cur=i; steps.forEach(function(s){ s.classList.toggle('on',+s.dataset.step===i); }); bars.forEach(function(b,j){ b.classList.toggle('on',j<i||i===5); }); window.scrollTo(0,0); var h=steps[i].querySelector('h1,h2'); if(h){ h.setAttribute('tabindex','-1'); h.focus({preventScroll:true}); } }
+  function show(i){ cur=i; steps.forEach(function(s){ s.classList.toggle('on',+s.dataset.step===i); }); bars.forEach(function(b,j){ b.classList.toggle('on',j<i||i===6); }); window.scrollTo(0,0); var h=steps[i].querySelector('h1,h2'); if(h){ h.setAttribute('tabindex','-1'); h.focus({preventScroll:true}); } }
   function send(){
     var st=document.getElementById('status');
     var already=false; try{ already=!!localStorage.getItem(DONE_KEY); }catch(e){}
     if(already){ st.textContent='Your answers were already counted. Thanks again.'; return; }
-    var body={_subject:'INMA survey response', survey:'homeowner-contracts-v1', worked_last_5_years:'Yes', q1_understood_scope:answers.q1_understood_scope, q2_avoidable_change_orders:answers.q2_avoidable_change_orders, q3_conflict:answers.q3_conflict, comments:(document.getElementById('cmt').value||'').trim().slice(0,1500), page:location.pathname+location.search};
+    var body={_subject:'INMA survey response', survey:'homeowner-contracts-v2', worked_last_5_years:'Yes', q1_understood_scope:answers.q1_understood_scope, q2_avoidable_change_orders:answers.q2_avoidable_change_orders, q3_verbal_promises_not_kept:answers.q_verbal_promises, q4_conflict:answers.q3_conflict, comments:(document.getElementById('cmt').value||'').trim().slice(0,1500), page:location.pathname+location.search};
     fetch(ENDPOINT,{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(body)})
       .then(function(r){ if(!r.ok) throw 0; try{ localStorage.setItem(DONE_KEY,'1'); }catch(e){} st.textContent='Saved.'; })
       .catch(function(){ st.textContent='Could not save just now. Check your connection and reload to try again.'; });
@@ -177,14 +189,14 @@ textarea:focus{outline:2px solid #fff;outline-offset:1px;border-color:#fff}
     btn.addEventListener('click',function(){
       var sec=btn.closest('.step'), i=+sec.dataset.step, a=btn.dataset.a;
       if(i===0){
-        if(a==='no'){ track('survey_not_eligible'); document.getElementById('doneH').textContent='Thanks for stopping by.'; document.getElementById('doneP').textContent='This one is for people who had work done in the last 5 years. Planning a project? I put the scope, the price and the payment terms in writing before anyone signs.'; show(5); return; }
+        if(a==='no'){ track('survey_not_eligible'); document.getElementById('doneH').textContent='Thanks for stopping by.'; document.getElementById('doneP').textContent='This one is for people who had work done in the last 5 years. Planning a project? I put the scope, the price and the payment terms in writing before anyone signs.'; show(6); return; }
         track('survey_start'); show(1); return;
       }
       answers[sec.dataset.q]=a; track('survey_answer',{question:sec.dataset.q,answer:a});
-      if(i<3){ show(i+1); } else { show(4); }
+      if(i<4){ show(i+1); } else { show(5); }
     });
   });
-  function finish(withComment){ track('survey_complete',{comment:withComment?'yes':'no'}); show(5); send(); }
+  function finish(withComment){ track('survey_complete',{comment:withComment?'yes':'no'}); show(6); send(); }
   document.getElementById('sendBtn').addEventListener('click',function(){ finish(!!document.getElementById('cmt').value.trim()); });
   document.getElementById('skipBtn').addEventListener('click',function(){ document.getElementById('cmt').value=''; finish(false); });
   document.querySelectorAll('.back').forEach(function(b){ b.addEventListener('click',function(){ show(Math.max(0,cur-1)); }); });
