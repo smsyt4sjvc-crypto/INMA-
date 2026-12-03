@@ -33,6 +33,7 @@ input[type=text]:focus{outline:2px solid #111;outline-offset:1px;background:#fff
 .pad .hint{position:absolute;left:12px;bottom:10px;font-size:11px;letter-spacing:1.5px;text-transform:uppercase;color:#bbb;pointer-events:none}
 .pad .clr{position:absolute;right:8px;top:8px;font:600 12px/1 'Helvetica Neue',Arial,sans-serif;background:#F5F2ED;border:1px solid #ccc;border-radius:4px;padding:8px 12px;cursor:pointer}
 .when{font-size:13px;color:#555;margin-top:10px}
+.when.record{color:#111;border-top:1px solid #E4DED2;padding-top:8px}
 .actions{display:grid;gap:10px;margin-top:16px}
 .actions button{font:600 13px/1 'Helvetica Neue',Arial,sans-serif;letter-spacing:.14em;text-transform:uppercase;border-radius:4px;min-height:52px;cursor:pointer}
 .send{background:#111;color:#fff;border:1px solid #111}.send:disabled{opacity:.45;cursor:default}
@@ -112,6 +113,7 @@ input[type=text]:focus{outline:2px solid #111;outline-offset:1px;background:#fff
     <img class="signed-img" id="sigImg" alt="Signature">
     <p class="when">Date: <span id="today"></span></p>
     <p class="when">INMA: Jake Bishop, by delivering the assessment.</p>
+    <p class="when record" id="sigRecord" style="display:none"></p>
     <div class="actions">
       <button type="submit" class="send" id="sendBtn" disabled>Sign and send to Jake</button>
       <button type="button" class="print" onclick="window.print()">Save a copy</button>
@@ -144,16 +146,38 @@ input[type=text]:focus{outline:2px solid #111;outline-offset:1px;background:#fff
   function check(){ btn.disabled=!(ok.checked && nm.value.trim().length>2 && drawn); }
   ok.addEventListener('change',check); nm.addEventListener('input',check);
 
+  function deviceDesc(ua){
+    var br=/CriOS/.test(ua)?'Chrome':/FxiOS|Firefox/.test(ua)?'Firefox':/EdgiOS|Edg\//.test(ua)?'Edge':/SamsungBrowser/.test(ua)?'Samsung Internet':/Chrome\//.test(ua)?'Chrome':/Safari/.test(ua)?'Safari':'a web browser';
+    var m;
+    if((m=ua.match(/iPhone OS (\d+)_(\d+)/))) return 'an iPhone (iOS '+m[1]+'.'+m[2]+', '+br+')';
+    if((m=ua.match(/iPad.*OS (\d+)_(\d+)/))) return 'an iPad (iPadOS '+m[1]+'.'+m[2]+', '+br+')';
+    if((m=ua.match(/Android (\d+(?:\.\d+)?)/))) return 'an Android phone (Android '+m[1]+', '+br+')';
+    if(/Macintosh/.test(ua)) return 'a Mac ('+br+')';
+    if(/Windows/.test(ua)) return 'a Windows computer ('+br+')';
+    return 'a device using '+br;
+  }
+  function zoneName(d){
+    try{ var z=d.toLocaleTimeString('en-US',{timeZoneName:'long'}).replace(/^[\d:]+\s*[AP]M\s*/,''); return z.replace(/ (Standard|Daylight) Time$/,''); }catch(e){ return ''; }
+  }
+  function signingRecord(d,received){
+    var date=d.toLocaleDateString('en-US',{month:'long',day:'numeric',year:'numeric'});
+    var time=d.toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit',second:'2-digit'});
+    var z=zoneName(d);
+    return 'Signed electronically '+date+' at '+time+(z?' '+z:'')+', on '+deviceDesc(navigator.userAgent)+', at inmagent.com/sign.html'+(received?', and received by INMA the same minute.':'.');
+  }
+
   function sigJpeg(){ var o=document.createElement('canvas'); o.width=360; o.height=120; var x=o.getContext('2d'); x.fillStyle='#fff'; x.fillRect(0,0,360,120); x.drawImage(c,0,0,360,120); return o.toDataURL('image/jpeg',0.6); }
 
   document.getElementById('f').addEventListener('submit',function(e){
     e.preventDefault(); if(btn.disabled) return;
-    var st=document.getElementById('status'), img=sigJpeg();
+    var st=document.getElementById('status'), img=sigJpeg(), signedAt=new Date();
     document.getElementById('sigImg').src=img;
-    var body={_subject:'Signed Work Assessment Agreement: '+(P['for']||nm.value.trim()), agreement:'INMA Work Assessment Agreement v1', client_typed_name:nm.value.trim(), agreed:'Yes, checked "I have read this agreement and I agree to it."', signed_on:today+' '+new Date().toLocaleTimeString('en-US'), client:P['for']||'', property:P.addr||'', contractor:P.who||'', assessment_date:P.date||'', fee:P.fee||'As agreed', device:navigator.userAgent.slice(0,200), signature_image:img};
+    var body={_subject:'Signed Work Assessment Agreement: '+(P['for']||nm.value.trim()), agreement:'INMA Work Assessment Agreement v1', client_typed_name:nm.value.trim(), agreed:'Yes, checked "I have read this agreement and I agree to it."', signed_on:today+' '+signedAt.toLocaleTimeString('en-US'), signing_record:signingRecord(signedAt,false), client:P['for']||'', property:P.addr||'', contractor:P.who||'', assessment_date:P.date||'', fee:P.fee||'As agreed', device:navigator.userAgent.slice(0,200), signature_image:img};
     btn.disabled=true; btn.textContent='Sending…'; st.className='status'; st.textContent='';
     fetch('https://formspree.io/f/xgollken',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(body)})
-      .then(function(r){ if(!r.ok) throw 0; st.className='status ok'; st.textContent='Signed and sent. Tap "Save a copy" to keep one for yourself.'; btn.textContent='Signed'; document.getElementById('sigImg').style.display='block'; })
+      .then(function(r){ if(!r.ok) throw 0;
+        var rec=document.getElementById('sigRecord'); rec.textContent=signingRecord(signedAt,(new Date()-signedAt)<60000); rec.style.display='block';
+        st.className='status ok'; st.textContent='Signed and sent. Tap "Save a copy" to keep one for yourself.'; btn.textContent='Signed'; document.getElementById('sigImg').style.display='block'; })
       .catch(function(){ st.className='status err'; st.textContent='Could not send just now. Try again in a minute, or text Jake at (509) 251-7792.'; btn.disabled=false; btn.textContent='Sign and send to Jake'; });
   });
 })();

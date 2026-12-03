@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex,nofollow">
+<title>Agreement Link Builder · INMA</title>
+<link rel="icon" href="/bear-logo.jpg">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#09090A;color:#F3F3F4;font:16px/1.5 'Helvetica Neue',Arial,sans-serif}
+.w{max-width:560px;margin:0 auto;padding:24px 18px 40px}h1{font-size:20px;letter-spacing:.1em;text-transform:uppercase;margin:0 0 4px}
+p{color:#B9BCC3;font-size:14px;margin:0 0 18px}label{display:block;font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:#8E9199;margin:14px 0 6px}
+input{width:100%;font:17px/1.3 'Helvetica Neue',Arial,sans-serif;padding:12px;border:1px solid #8E9199;border-radius:4px;background:#121316;color:#fff}
+.out{margin-top:20px;word-break:break-all;font-size:13px;background:#121316;border:1px solid #333;border-radius:4px;padding:12px;min-height:60px}
+button,a.b{display:block;width:100%;margin-top:10px;min-height:50px;font:600 13px/50px 'Helvetica Neue',Arial,sans-serif;letter-spacing:.14em;text-transform:uppercase;text-align:center;border-radius:4px;cursor:pointer;text-decoration:none}
+button{background:#fff;color:#000;border:0}a.b{color:#fff;border:1px solid #8E9199}.ok{color:#7BD93A;font-size:13px;min-height:1.2em;margin-top:8px}
+</style>
+</head>
+<body><div class="w">
+<h1>Agreement link builder</h1>
+<p>Fill these in, then copy the link and text it to the client. Nothing here is saved.</p>
+<label for="f">Client name</label><input id="f" placeholder="Jessica Susin">
+<label for="a">Property address</label><input id="a" placeholder="328 E Indiana Ave, Spokane">
+<label for="w">Contractor</label><input id="w" placeholder="Jeremy Burnham">
+<label for="d">Assessment date</label><input id="d">
+<label for="p">Fee</label><input id="p" placeholder="$150">
+<div class="out" id="out"></div>
+<button type="button" id="copy">Copy link</button>
+<a class="b" id="open" href="#" target="_blank">Preview what the client sees</a>
+<p class="ok" id="ok"></p>
+</div>
+<script>
+(function(){
+  var d=document.getElementById('d'); d.value=new Date().toLocaleDateString('en-US',{month:'long',day:'numeric',year:'numeric'});
+  var ids=['f','a','w','d','p'], keys=['for','addr','who','date','fee'];
+  function link(){ var parts=[]; ids.forEach(function(id,i){ var v=document.getElementById(id).value.trim(); if(v) parts.push(keys[i]+'='+encodeURIComponent(v)); }); return 'https://inmagent.com/sign.html'+(parts.length?'#'+parts.join('&'):''); }
+  function upd(){ var l=link(); document.getElementById('out').textContent=l; document.getElementById('open').href=l.replace('https://inmagent.com',''); }
+  ids.forEach(function(id){ document.getElementById(id).addEventListener('input',upd); }); upd();
+  document.getElementById('copy').addEventListener('click',function(){ var l=link(), ok=document.getElementById('ok');
+    (navigator.clipboard?navigator.clipboard.writeText(l):Promise.reject()).then(function(){ ok.textContent='Copied. Paste it into a text to the client.'; }).catch(function(){ ok.textContent='Press and hold the link above to copy it.'; }); });
+})();
+</script>
+</body></html>
