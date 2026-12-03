@@ -407,8 +407,8 @@ button{font:inherit; color:inherit}
 
 /* STARS */
 .stars{display:flex; gap:10px; justify-content:center; margin:4px 0 8px}
-.star{font-size:38px; line-height:1; cursor:pointer; transition:transform var(--dur-1),filter var(--dur-1); filter:grayscale(1) opacity(.22); user-select:none; -webkit-user-select:none}
-.star.active{filter:grayscale(1) brightness(.15); transform:scale(1.1)}
+.star{font-size:44px; line-height:1; cursor:pointer; color:#D9DADD; transition:transform var(--dur-1),color var(--dur-1); user-select:none; -webkit-user-select:none; padding:2px 4px}
+.star.active{color:#0B0B0C; transform:scale(1.08)}
 @media (hover:hover) and (pointer:fine){ .star:hover{transform:scale(1.15)} }
 .star-label{text-align:center; font-size:var(--fs-sm); color:var(--ink-4); min-height:18px; max-width:none}
 
@@ -434,6 +434,9 @@ input[type="text"]::placeholder{color:#bbb}
 .success-screen h2{font-size:var(--fs-xl); color:var(--ink); margin-bottom:var(--s-3); letter-spacing:-.025em}
 .success-screen>p{color:var(--ink-3); font-size:var(--fs-base); margin:0 auto var(--s-6); max-width:38ch}
 .review-text-box{background:#fff; border:1.5px solid var(--line-2); border-radius:var(--r-md); padding:18px; font-size:var(--fs-sm); line-height:1.7; color:var(--ink); text-align:left; margin-bottom:var(--s-4); white-space:pre-line}
+textarea.own{width:100%; min-height:88px; font:16px/1.5 var(--font-sans); color:var(--ink); background:#fff; border:1px solid var(--line-2); border-radius:var(--r-sm); padding:12px 14px; resize:vertical}
+textarea.own:focus{outline:2px solid var(--ink); outline-offset:1px}
+textarea.review-text-box{width:100%; min-height:160px; font:inherit; resize:vertical}
 .copy-btn{width:100%; min-height:48px; padding:12px; background:#fff; border:1px solid var(--ink); border-radius:var(--r-sm); color:var(--ink); font:600 12px/1 var(--font-label); letter-spacing:.17em; text-transform:uppercase; cursor:pointer; margin-bottom:var(--s-3); transition:background var(--dur-1),color var(--dur-1),border-color var(--dur-1)}
 .copy-btn:hover{background:var(--ink); color:#fff}
 .google-btn{margin-top:var(--s-3)}
@@ -532,8 +535,8 @@ body{background:transparent}
     <div class="container container--narrow">
       <div class="logo-icon reveal"><img src="IMG_6892.jpeg" alt="INMA Bear" width="96" height="96"></div>
       <p class="eyebrow reveal" style="--i:1">INMA &middot; Share your experience</p>
-      <h1 class="reveal" style="--i:2">How did your<br><span>project</span> go?</h1>
-      <p class="lede reveal" style="--i:3">Takes 30 seconds. Your feedback helps us and helps your neighbors find trusted contractors.</p>
+      <h1 class="reveal" style="--i:2">How did it<br><span>go</span>?</h1>
+      <p class="lede reveal" style="--i:3">Takes about a minute. Your review helps other homeowners find someone in their corner.</p>
     </div>
   </section>
 
@@ -548,17 +551,18 @@ body{background:transparent}
             <div class="dot active" id="d1"></div>
             <div class="dot" id="d2"></div>
             <div class="dot" id="d3"></div>
+            <div class="dot" id="d4"></div>
           </div>
 
           <!-- STEP 1: STARS -->
           <div class="card step reveal" id="step1">
             <div class="card-title"><div class="step-n">1</div> Overall Rating</div>
             <div class="stars" id="stars">
-              <span class="star" data-val="1">⭐</span>
-              <span class="star" data-val="2">⭐</span>
-              <span class="star" data-val="3">⭐</span>
-              <span class="star" data-val="4">⭐</span>
-              <span class="star" data-val="5">⭐</span>
+              <span class="star" data-val="1" role="button" aria-label="1 star">★</span>
+              <span class="star" data-val="2" role="button" aria-label="2 stars">★</span>
+              <span class="star" data-val="3" role="button" aria-label="3 stars">★</span>
+              <span class="star" data-val="4" role="button" aria-label="4 stars">★</span>
+              <span class="star" data-val="5" role="button" aria-label="5 stars">★</span>
             </div>
             <p class="star-label" id="starLabel">Tap to rate</p>
           </div>
@@ -567,24 +571,31 @@ body{background:transparent}
           <div class="card step reveal" id="step2" style="--i:1">
             <div class="card-title"><div class="step-n">2</div> What stood out? <span class="hint">&nbsp;Pick any</span></div>
             <div class="phrases" id="phrases">
-              <div class="chip" data-phrase="The crew was professional and respectful of my property">Professional crew</div>
-              <div class="chip" data-phrase="The project came in on budget with no surprise costs">On budget</div>
-              <div class="chip" data-phrase="Work was completed on time as promised">Finished on time</div>
-              <div class="chip" data-phrase="Communication was excellent throughout the project">Great communication</div>
-              <div class="chip" data-phrase="The quality of the work exceeded my expectations">Exceeded expectations</div>
-              <div class="chip" data-phrase="Jake was knowledgeable and easy to work with">Easy to work with</div>
-              <div class="chip" data-phrase="The cleanup after the job was thorough — they left my property spotless">Left it spotless</div>
-              <div class="chip" data-phrase="I felt like a priority, not just another customer">Felt like a priority</div>
-              <div class="chip" data-phrase="The whole process was smooth from estimate to completion">Smooth process</div>
-              <div class="chip" data-phrase="My home looks amazing — I get compliments from the neighbors">Neighbors noticed!</div>
-              <div class="chip" data-phrase="I would absolutely recommend INMA to friends and family">Would recommend</div>
-              <div class="chip" data-phrase="Fair pricing for the quality of work delivered">Fair pricing</div>
+              <div class="chip" role="button" tabindex="0" data-phrase="He gave me straight answers, no sales pitch">Straight answers</div>
+              <div class="chip" role="button" tabindex="0" data-phrase="You can tell he has done the work himself. He really knows exteriors">Knows his stuff</div>
+              <div class="chip" role="button" tabindex="0" data-phrase="He caught things I would have missed">Caught what I missed</div>
+              <div class="chip" role="button" tabindex="0" data-phrase="His pricing was fair and backed up by real numbers I could check">Fair, checkable pricing</div>
+              <div class="chip" role="button" tabindex="0" data-phrase="He kept me from overpaying">Kept me from overpaying</div>
+              <div class="chip" role="button" tabindex="0" data-phrase="Everything was laid out in writing, in plain language">Clear paperwork</div>
+              <div class="chip" role="button" tabindex="0" data-phrase="It felt like having someone on my side for once">On my side</div>
+              <div class="chip" role="button" tabindex="0" data-phrase="He got back to me fast">Fast to respond</div>
+              <div class="chip" role="button" tabindex="0" data-phrase="He took a lot of the stress out of it">Less stress</div>
+              <div class="chip" role="button" tabindex="0" data-phrase="He helped me sort out a problem with a contractor">Helped with a contractor problem</div>
+              <div class="chip" role="button" tabindex="0" data-phrase="Easy to work with from start to finish">Easy to work with</div>
+              <div class="chip" role="button" tabindex="0" data-phrase="I would recommend INMA to anyone dealing with a contractor">Would recommend</div>
             </div>
+          </div>
+
+          <!-- STEP 3: OWN WORDS -->
+          <div class="card step reveal" id="step3w" style="--i:2">
+            <div class="card-title"><div class="step-n">3</div> In your own words <span class="hint">&nbsp;optional</span></div>
+            <label class="field-label" for="ownWords">What did INMA help you with?</label>
+            <textarea id="ownWords" class="own" rows="3" maxlength="600" placeholder="e.g. Reviewed my siding quote and found $3,000 in padding"></textarea>
           </div>
 
           <!-- STEP 3: NAME -->
           <div class="card step reveal" id="step3" style="--i:2">
-            <div class="card-title"><div class="step-n">3</div> Your name <span class="hint">&nbsp;optional</span></div>
+            <div class="card-title"><div class="step-n">4</div> Your name <span class="hint">&nbsp;optional</span></div>
             <div>
               <label class="field-label" for="customerName">First name or initials</label>
               <input type="text" id="customerName" placeholder="e.g. Sarah M." maxlength="60">
@@ -592,7 +603,7 @@ body{background:transparent}
           </div>
 
           <button class="btn btn--primary btn--lg btn--block submit-btn" id="submitBtn" type="button" onclick="handleSubmit()">
-            Post to Google Reviews &rarr;
+            Copy my review and open Google &rarr;
           </button>
 
         </div>
@@ -601,9 +612,9 @@ body{background:transparent}
         <div class="success-screen" id="successScreen">
           <div class="success-icon">✓</div>
           <h2>Thanks, <span id="thankName">friend</span>!</h2>
-          <p>Google Reviews just opened in a new tab. Paste your review below and hit Post — it takes 30 seconds and makes a huge difference for local homeowners.</p>
+          <p id="successMsg">Your review is copied. Google Reviews just opened in a new tab: tap the review box, paste, and hit Post. Want to change something first? Edit it below and copy again.</p>
 
-          <div class="review-text-box" id="reviewText"></div>
+          <textarea class="review-text-box" id="reviewText" aria-label="Your review"></textarea>
           <button class="copy-btn" type="button" onclick="copyReview()" id="copyBtn">Copy review text</button>
           <a class="btn btn--primary btn--lg btn--block google-btn" id="googleLink" href="#" target="_blank">
             Open My Google Review Page &rarr;
@@ -677,7 +688,7 @@ body{background:transparent}
   const GOOGLE_REVIEW_URL = 'https://g.page/r/CQuv0fyQUCo4EBM/review';
   // ────────────────────────────────────────────────────────
 
-  const starLabels = ['', 'Could be better', 'It was okay', 'Pretty good!', 'Really happy!', 'Absolutely loved it!'];
+  const starLabels = ['', 'Not good', 'Could be better', 'Good', 'Really good', 'Excellent'];
   let selectedRating = 0;
   let selectedPhrases = [];
 
@@ -695,6 +706,7 @@ body{background:transparent}
 
   // Chips
   document.querySelectorAll('.chip').forEach(chip => {
+    chip.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); chip.click(); } });
     chip.addEventListener('click', () => {
       chip.classList.toggle('selected');
       const phrase = chip.dataset.phrase;
@@ -709,16 +721,15 @@ body{background:transparent}
     });
   });
 
-  function buildReviewText(name, rating, phrases) {
-    const stars = '★'.repeat(rating) + '☆'.repeat(5 - rating);
-    const nameStr = name ? name : 'A happy customer';
-    let text = stars + '\n\n';
-    if (phrases.length > 0) {
-      text += phrases.join('. ') + '.';
-    } else {
-      text += 'Great experience with INMA. Would recommend to anyone looking for quality exterior remodeling.';
-    }
-    text += '\n\n— ' + nameStr;
+  ['ownWords','customerName'].forEach(function(id){ var el=document.getElementById(id); if(el) el.addEventListener('input',function(){ if(el.value.trim()) document.getElementById('d4').classList.add('active'); }); });
+
+  function buildReviewText(name, rating, phrases, own) {
+    let parts = [];
+    if (own) parts.push(own.replace(/\s+$/,'').replace(/([^.!?])$/,'$1.'));
+    if (phrases.length > 0) parts.push(phrases.join('. ') + '.');
+    if (!parts.length) parts.push('Worked with Jake at INMA.');
+    let text = parts.join(' ');
+    if (name) text += '\n\n' + name;
     return text;
   }
 
@@ -727,15 +738,17 @@ body{background:transparent}
     const name = document.getElementById('customerName').value.trim();
 
     if (selectedRating === 0) {
-      alert('Please tap a star rating first!');
+      alert('Tap a star rating first.');
       return;
     }
 
     btn.disabled = true;
 
-    const reviewText = buildReviewText(name, selectedRating, selectedPhrases);
+    const own = (document.getElementById('ownWords').value || '').trim();
+    const reviewText = buildReviewText(name, selectedRating, selectedPhrases, own);
 
-    // Open Google reviews immediately
+    // Copy first (still inside the tap), then open Google so they can paste right away
+    try { navigator.clipboard && navigator.clipboard.writeText(reviewText).catch(function(){ var m=document.getElementById('successMsg'); if(m) m.textContent='Google Reviews just opened in a new tab. Tap "Copy review text" below, then paste it into Google and hit Post.'; }); } catch(e) {}
     window.open(GOOGLE_REVIEW_URL, '_blank');
 
     showSuccess(name, reviewText);
@@ -745,7 +758,7 @@ body{background:transparent}
     document.getElementById('formMain').classList.add('hidden');
     document.getElementById('successScreen').classList.add('visible');
     document.getElementById('thankName').textContent = name || 'friend';
-    document.getElementById('reviewText').textContent = reviewText;
+    document.getElementById('reviewText').value = reviewText;
     document.getElementById('googleLink').href = GOOGLE_REVIEW_URL;
     window.scrollTo({ top: 0, behavior: 'smooth' });
     currentReviewText = reviewText;
@@ -753,6 +766,7 @@ body{background:transparent}
 
   let currentReviewText = '';
   function copyReview() {
+    currentReviewText = document.getElementById('reviewText').value;
     navigator.clipboard.writeText(currentReviewText).then(() => {
       const btn = document.getElementById('copyBtn');
       btn.textContent = '\u2713 Copied. Now tap the Google button below';
